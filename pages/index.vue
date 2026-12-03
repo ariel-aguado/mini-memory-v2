@@ -71,7 +71,7 @@ const handlePlayAgain = (): void => {
 // Su respuesta está en IA-RESPUESTA.md, y su código ya está pegado acá y en el <template>.
 // La IA dice que funciona… pero tiene UN error. Leelo, predecí, probalo y corregilo.
 // ✅ Lo lograste si: después de 20 movimientos el marcador tiene un borde rojo.
-const muchosMovimientos = computed(() => moves > 20)
+const muchosMovimientos = computed(() => moves.value > 20)
 
 // 🛠️ El semáforo de misiones (herramienta del curso).
 const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
