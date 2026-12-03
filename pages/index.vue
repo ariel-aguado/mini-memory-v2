@@ -86,7 +86,7 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase1()
       ✅ Lo lograste si: viste el error, lo arreglaste y el juego anda otra vez.
     -->
     <header class="text-center mb-8">
-      <h1 class="text-4xl sm:text-5xl font-bold text-brand-700 mb-2">🧩 Mini Memory</h1>
+      <h1 class="text-4xl sm:text-5xl font-bold text-brand-700 mb-2">🧩 El Memory de Sofi</h1>
       <p class="text-brand-500">Encontrá todos los pares</p>
     </header>
 
