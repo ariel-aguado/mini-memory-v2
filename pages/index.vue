@@ -65,7 +65,6 @@ const handlePlayAgain = (): void => {
   timerRunning.value = false
 }
 
-// 🛠️ El semáforo de misiones (herramienta del curso).
 // 🧩 MISIÓN 3 · Revisá lo que propuso la IA (tipo C: bug)
 // Le pedimos a una IA: "quiero que el marcador se ponga en rojo después de 20 movimientos".
 // Su respuesta está en IA-RESPUESTA.md, y su código ya está pegado acá y en el <template>.
@@ -92,8 +91,7 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
         :is-win="isWin"
         :class="{ 'ring-4 ring-red-400': muchosMovimientos }"
       />
-      <Timer :key="partida"
- :running="timerRunning" @tick="handleTick" />
+      <Timer :key="partida" :running="timerRunning" @tick="handleTick" />
     </div>
 
     <Board :card-list="cardList" @flip-card="handleFlipCard" />
@@ -109,7 +107,6 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
       @play-again="handlePlayAgain"
       @close="modalOpen = false"
     />
-
 
     <CursoMisionSemaforo
       class="mt-8"
