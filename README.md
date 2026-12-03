@@ -1,16 +1,31 @@
-# 🧩 Mini Memory — Curso
+# 🧩 Mini Memory — Clase 2: La carta
 
-## Clase 2 — kit de inicio: Componentes, props y emits
+Hoy le enseñás a la carta a **recibir datos** (props) y a **avisar cuando la tocan** (eventos).
 
-Tu tarea: completar los 3 `TODO` en `components/GameCard.vue`.
+> **Regla de oro:** los datos bajan por props, los avisos suben por eventos.
+
+## Cómo se trabaja
+
+1. Abrí `components/GameCard.vue`. Cada **🧩 MISIÓN** es un bloque de código comentado.
+2. Seleccioná el bloque y apretá **Ctrl+/** (Cmd+/ en Mac) para descomentarlo.
+3. Resolvé el desafío del bloque: completar huecos `___`, encontrar un error o predecir.
+4. Guardá (**Ctrl+S**) y mirá el **🚦 semáforo** de la página:
+   - ⚪ pendiente · 🟡 en curso · 🟢 ¡lograda!
+5. ¿Te trabaste? Abrí [`PISTAS.md`](./PISTAS.md) y usá las pistas **en orden**.
+
+## Las misiones
+
+| # | Tipo | Qué hacés |
+|---|---|---|
+| 1 | Huecos | Declarás los datos que recibe la carta |
+| 2 | Bug a propósito | Encontrás el error que no deja avisar a la carta |
+| 3 | Predecí | Adivinás qué pasa sin los dos puntos y lo probás |
+
+## Si trabajás en tu compu
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000). Vas a ver la misma carta
-en sus 3 estados (boca abajo, boca arriba, encontrada) — así podés revisar tu
-trabajo sin necesitar el tablero completo todavía.
-
-Cuando funcione, comparalo con la rama `curso/clase-2-solucion`.
+Siguiente clase: el tablero, que repite la carta con `v-for`.

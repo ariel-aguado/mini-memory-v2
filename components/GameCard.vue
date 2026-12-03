@@ -1,35 +1,41 @@
 <script setup lang="ts">
-// 🧩 Clase 2 — Componentes, props y emits
+// 🃏 GameCard — una carta del juego.
+// Recibe datos de su padre (props) y le avisa cuando la tocan (evento).
+// Regla de oro: los datos bajan por props, los avisos suben por eventos.
+
+// 🧩 MISIÓN 1 · La carta recibe datos (tipo A: huecos)
+// 1. Seleccioná el bloque de abajo y apretá Ctrl+/ (Cmd+/ en Mac) para descomentarlo.
+// 2. Completá los 3 huecos ___ .
+// ❓ "visible" responde a una pregunta de sí o no. ¿Qué tipo de dato es?
+//    ¿Y "position", que es un lugar en el tablero (0, 1, 2…)?
 //
-// Esta carta necesita RECIBIR datos desde afuera (props) y AVISAR
-// hacia afuera cuando pasa algo (emits). Completá los 3 TODO.
-
-// TODO 1: declará las props que esta carta necesita:
-//   value    -> el texto/emoji de la carta (string)
-//   visible  -> si está boca arriba (boolean)
-//   matched  -> si ya fue encontrada (boolean)
-//   position -> su lugar en el tablero (number)
+// interface Props {
+//   value: string
+//   visible: ___
+//   matched: boolean
+//   position: ___
+// }
+// const props = defineProps<___>()
 //
-// Pista:
-//   interface Props { value: string; visible: boolean; matched: boolean; position: number }
-//   const props = defineProps<Props>()
+// ✅ Lo lograste si: en el semáforo, la Misión 1 está en verde.
 
-
-// TODO 2: declará el evento que esta carta puede emitir al tocarla:
-//   'select-card', con un payload { position: number; faceValue: string }
+// 🧩 MISIÓN 2 · La carta avisa (tipo C: bug a propósito)
+// 1. Borrá la línea "provisoria" (la que no está comentada).
+// 2. Descomentá el bloque. Tiene UN error a propósito: encontralo y arreglalo.
+// ❓ Pregunta guía: ¿cuándo NO tiene que avisar la carta?
+const handleClick = (): void => {} // ⛔ provisoria: borrá esta línea
 //
-// Pista:
-//   const emit = defineEmits<{
-//     (e: 'select-card', payload: { position: number; faceValue: string }): void
-//   }>()
-
-
-// TODO 3: completá la función que se ejecuta al hacer click.
-//   - Si la carta ya está encontrada (matched), no hacer nada.
-//   - Si no, emitir 'select-card' con la posición y el valor de la carta.
-const handleClick = (): void => {
-  // tu código acá
-}
+// const emit = defineEmits<{
+//   (e: 'select-card', payload: { position: number; faceValue: string }): void
+// }>()
+//
+// const handleClick = (): void => {
+//   if (!props.matched) return
+//   emit('select-card', { position: props.position, faceValue: props.value })
+// }
+//
+// ✅ Lo lograste si: al tocar la primera carta, la Misión 2 se pone en verde
+//    y en la consola (F12) aparece "click en carta".
 </script>
 
 <template>
