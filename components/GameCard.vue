@@ -9,13 +9,13 @@
 // ❓ "visible" responde a una pregunta de sí o no. ¿Qué tipo de dato es?
 //    ¿Y "position", que es un lugar en el tablero (0, 1, 2…)?
 //
-// interface Props {
-//   value: string
-//   visible: ___
-//   matched: boolean
-//   position: ___
-// }
-// const props = defineProps<___>()
+interface Props {
+  value: string
+  visible: boolean
+  matched: boolean
+  position: number
+}
+const props = defineProps<Props>()
 //
 // ✅ Lo lograste si: en el semáforo, la Misión 1 está en verde.
 
@@ -23,16 +23,15 @@
 // 1. Borrá la línea "provisoria" (la que no está comentada).
 // 2. Descomentá el bloque. Tiene UN error a propósito: encontralo y arreglalo.
 // ❓ Pregunta guía: ¿cuándo NO tiene que avisar la carta?
-const handleClick = (): void => {} // ⛔ provisoria: borrá esta línea
 //
-// const emit = defineEmits<{
-//   (e: 'select-card', payload: { position: number; faceValue: string }): void
-// }>()
-//
-// const handleClick = (): void => {
-//   if (!props.matched) return
-//   emit('select-card', { position: props.position, faceValue: props.value })
-// }
+const emit = defineEmits<{
+  (e: 'select-card', payload: { position: number; faceValue: string }): void
+}>()
+
+const handleClick = (): void => {
+  if (props.matched) return
+  emit('select-card', { position: props.position, faceValue: props.value })
+}
 //
 // ✅ Lo lograste si: al tocar la primera carta, la Misión 2 se pone en verde
 //    y en la consola (F12) aparece "click en carta".
