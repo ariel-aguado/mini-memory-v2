@@ -88,8 +88,7 @@ const { misiones, reiniciar } = useSemaforoClase8(moves)
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
       <ScoreBoard :moves="moves" :matches-found="matchesFound" :total-pairs="totalPairs" :is-win="isWin" />
-      <Timer :key="partida"
- :running="timerRunning" @tick="handleTick" />
+      <Timer :key="partida" :running="timerRunning" @tick="handleTick" />
     </div>
 
     <Board :card-list="cardList" @flip-card="handleFlipCard" />
@@ -105,7 +104,6 @@ const { misiones, reiniciar } = useSemaforoClase8(moves)
       @play-again="handlePlayAgain"
       @close="modalOpen = false"
     />
-
 
     <CursoMisionSemaforo
       class="mt-8"
