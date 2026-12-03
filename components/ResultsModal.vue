@@ -1,11 +1,7 @@
 <script setup lang="ts">
 // 🏆 ResultsModal — la ventana que aparece al ganar: movimientos, tiempo y récord.
 
-// 🧩 MISIÓN 1 · La ventana de victoria (tipo A: huecos) — parte 1 de 2
-// Descomentá el bloque (Ctrl+/) y completá los 2 huecos ___ .
-// ❓ open responde "¿se ve la ventana?". seconds es una cantidad de segundos.
-//    bestScore es un número… o null, si todavía no hay récord.
-//
+// 📌 Clase 7 · Lo que recibe la ventana (props). bestScore es null si todavía no hay récord.
 interface Props {
   open: boolean
   moves: number
@@ -13,9 +9,6 @@ interface Props {
   bestScore: number | null
 }
 const props = defineProps<Props>()
-
-//
-// La parte 2 está en pages/index.vue.
 
 const emit = defineEmits<{
   (e: 'close'): void
