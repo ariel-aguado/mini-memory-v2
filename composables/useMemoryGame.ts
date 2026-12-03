@@ -37,42 +37,21 @@ const buildDeck = (pares: CardSeed[]): CardItem[] => {
 }
 
 export const useMemoryGame = (pares: CardSeed[]) => {
-  // 🧩 MISIÓN 1 · La memoria del juego (tipo A: huecos)
-  // 1. Borrá las 2 líneas "provisorias" (las que no están comentadas).
-  // 2. Descomentá el bloque y completá los 2 huecos ___ .
-  // ❓ buildDeck arma el mazo con los pares que recibe useMemoryGame. ¿Cómo se llaman?
-  // ❓ Al empezar la partida, ¿cuántos movimientos hiciste?
-  //
+  // 📌 Clase 4 · La memoria del juego (ref): el mazo y los movimientos.
   const cardList = ref<CardItem[]>(buildDeck(pares))
   const moves = ref(0)
 
-  //
-  // ✅ Lo lograste si: la página muestra 12 cartas y "Movimientos: 0".
-
-  // Las cartas dadas vuelta en este turno (0, 1 o 2) y si se puede tocar.
-  // Ya está resuelto: lo usamos en la Clase 5.
+  // Las cartas dadas vuelta en este turno (0, 1 o 2) y si se puede tocar otra.
   const selection = ref<{ position: number; faceValue: string }[]>([])
   const canFlip = ref(true)
   const winCallbacks: (() => void)[] = []
 
-  // 🧩 MISIÓN 2 · Lo que se calcula solo (tipo A: huecos)
-  // 1. Borrá las 3 líneas "provisorias".
-  // 2. Descomentá el bloque y completá los 3 huecos ___ .
-  // ❓ ¿Cuántas cartas forman un par?
-  // ❓ ¿Qué dato de la carta dice que ya encontraste su pareja?
-  // ❓ Ganaste cuando encontraste… ¿cuántos pares?
-  //
+  // 📌 Clase 4 · Lo que se calcula solo (computed).
   const totalPairs = computed(() => cardList.value.length / 2)
   const matchesFound = computed(() => cardList.value.filter((card) => card.matched).length / 2)
   const isWin = computed(() => matchesFound.value === totalPairs.value && totalPairs.value > 0)
-  //
-  // ✅ Lo lograste si: la página muestra "Pares: 0 de 6".
 
-  // 🧩 MISIÓN 3 · Dar vuelta una carta (tipo C: bug a propósito)
-  // 1. Borrá la línea "provisoria".
-  // 2. Descomentá el bloque. Tiene UN error a propósito: encontralo y arreglalo.
-  // ❓ cardList es un ref: una caja. En el script, ¿cómo se abre la caja?
-  //
+  // 📌 Clase 4 · Dar vuelta una carta. En el script, un ref se abre con .value.
   const flipCard = (payload: { position: number; faceValue: string }): void => {
     if (!canFlip.value) return
     const card = cardList.value[payload.position]
@@ -81,11 +60,57 @@ export const useMemoryGame = (pares: CardSeed[]) => {
     selection.value.push(payload)
   }
 
+  // 🧩 MISIÓN 2 · Las reglas del turno (tipo B: ordenar)
+  // Descomentá el bloque (Ctrl+/). Adentro hay 4 pasos marcados con 👉: están MEZCLADOS.
+  // Ordenalos moviendo cada paso con su línea 👉 (Alt+↑ / Alt+↓ mueve una línea).
+  // ❓ Para comparar las dos cartas, primero hay que sacarlas del turno: a y b.
+  // ❓ Mientras se espera para taparlas, nadie puede tocar otra carta.
   //
-  // ✅ Lo lograste si: al tocar un botón, esa carta queda boca arriba.
+  // watch(
+  //   selection,
+  //   (current) => {
+  //     if (current.length !== 2) return
+  //
+  //     // 👉 comparar: si son iguales quedan encontradas; si no, se tapan al segundo
+  //     if (a.faceValue === b.faceValue) {
+  //       cardList.value[a.position].matched = true
+  //       cardList.value[b.position].matched = true
+  //       selection.value = []
+  //       canFlip.value = true
+  //     } else {
+  //       setTimeout(() => {
+  //         cardList.value[a.position].visible = false
+  //         cardList.value[b.position].visible = false
+  //         selection.value = []
+  //         canFlip.value = true
+  //       }, 1000)
+  //     }
+  //     // 👉 contar el movimiento
+  //     moves.value += 1
+  //     // 👉 sacar las dos cartas del turno
+  //     const [a, b] = current
+  //     // 👉 bloquear: nadie puede tocar otra carta
+  //     canFlip.value = false
+  //   },
+  //   { deep: true },
+  // )
+  //
+  // ✅ Lo lograste si: dos cartas iguales quedan con ✓ y dos distintas se tapan al segundo.
 
-  // Llega en la Clase 5: comparar las 2 cartas del turno y reiniciar la partida.
-  const restart = (): void => {}
+  // 🧩 MISIÓN 4 · Reiniciar la partida (tipo A: huecos)
+  // 1. Borrá la línea "provisoria".
+  // 2. Descomentá el bloque y completá los 4 huecos ___ : todo vuelve a como estaba al empezar.
+  // ❓ Mirá arriba cómo se crean cardList, moves, selection y canFlip.
+  const restart = (): void => {} // ⛔ provisoria: borrá esta línea
+  //
+  // const restart = (): void => {
+  //   cardList.value = buildDeck(___)
+  //   moves.value = ___
+  //   selection.value = ___
+  //   canFlip.value = ___
+  // }
+  //
+  // ✅ Lo lograste si: después de jugar, "Reiniciar partida" tapa todo, baraja y pone 0 movimientos.
 
   // Avisa a quien se haya anotado con onWin cuando isWin pasa a true.
   watch(isWin, (won) => {

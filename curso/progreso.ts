@@ -1,7 +1,7 @@
 // 🛠️ Herramienta del curso, no es parte del juego.
 // Guarda el progreso del semáforo en la pestaña (sessionStorage), así no se
 // pierde cada vez que guardás un archivo y la página se recarga.
-import { onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 export const usarProgreso = <T extends object>(clave: string, inicial: () => T) => {
   const progreso = ref(inicial()) as { value: T }
@@ -32,4 +32,26 @@ export const leerCartas = (contenedor: HTMLElement | null): CartaEnPantalla[] =>
     etiqueta: boton.getAttribute('aria-label') ?? '',
     texto: (boton.textContent ?? '').trim(),
   }))
+}
+
+// Mira las cartas del tablero de verdad (el <Board>) y se actualiza sola
+// cada vez que algo cambia en la página.
+export const usarTablero = () => {
+  const cartas = ref<CartaEnPantalla[]>([])
+  const leer = (): void => {
+    cartas.value = leerCartas(document.querySelector('[aria-label="Tablero de juego"]'))
+  }
+  let observador: MutationObserver | null = null
+  onMounted(() => {
+    leer()
+    observador = new MutationObserver(leer)
+    observador.observe(document.body, { subtree: true, childList: true, characterData: true })
+  })
+  onBeforeUnmount(() => observador?.disconnect())
+
+  const tapadas = computed(() => cartas.value.filter((carta) => carta.texto === '?').length)
+  const encontradas = computed(() => cartas.value.filter((carta) => carta.texto.includes('✓')).length)
+  // Boca arriba pero todavía sin pareja.
+  const destapadas = computed(() => cartas.value.length - tapadas.value - encontradas.value)
+  return { cartas, tapadas, encontradas, destapadas }
 }

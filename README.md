@@ -1,27 +1,27 @@
-# 🧩 Mini Memory — Clase 4: La memoria del juego
+# 🧩 Mini Memory — Clase 5: Las reglas y ¡a jugar!
 
-Hoy el juego aprende a **recordar** (el mazo y los movimientos, con `ref`),
-a **calcular solo** (pares encontrados y victoria, con `computed`) y a **dar vuelta una carta**.
+Hoy las piezas sueltas se convierten en un juego: la página conecta el **cerebro** con el **tablero**,
+el juego **compara pares** y **tapa** los distintos (`watch` y `setTimeout`), y se puede **reiniciar**.
 
-> **Idea clave:** cambiás el dato y la pantalla se entera sola.
-> **Regla del `.value`:** en el script se abre la caja (`moves.value`); en el template, Vue la abre solo (`{{ moves }}`).
+> **Idea clave:** `computed` calcula, `watch` reacciona.
 
 ## Cómo se trabaja
 
-1. Abrí `composables/useMemoryGame.ts`. Cada **🧩 MISIÓN** es un bloque de código comentado.
-2. Borrá las líneas **⛔ provisorias** de la misión, seleccioná el bloque y apretá **Ctrl+/** (Cmd+/ en Mac).
-3. Resolvé el desafío: completar huecos `___`, encontrar un error o predecir.
-4. Guardá (**Ctrl+S**) y mirá el **🚦 semáforo** de la página.
-5. ¿Te trabaste? Abrí [`PISTAS.md`](./PISTAS.md) y usá las pistas **en orden**.
+1. Cada **🧩 MISIÓN** es un bloque de código comentado. Borrá las líneas **⛔ provisorias**,
+   seleccioná el bloque y apretá **Ctrl+/** (Cmd+/ en Mac).
+2. Resolvé el desafío, guardá (**Ctrl+S**) y mirá el **🚦 semáforo** debajo del juego.
+3. ¿Te trabaste? Abrí [`PISTAS.md`](./PISTAS.md) y usá las pistas **en orden**.
 
 ## Las misiones
 
-| # | Tipo | Qué hacés |
-|---|---|---|
-| 1 | Huecos | El juego guarda el mazo y los movimientos (`ref`) |
-| 2 | Huecos | Pares, pares encontrados y victoria se calculan solos (`computed`) |
-| 3 | Bug a propósito | `flipCard` no da vuelta ninguna carta: encontrá por qué |
-| 4 | Predecí | ¿Qué pasa con `isWin` si marcás todas las cartas como encontradas? |
+| # | Tipo | Dónde | Qué hacés |
+|---|---|---|---|
+| 1 | Huecos | `pages/index.vue` | Conectás el cerebro con el tablero |
+| 2 | Ordenar | `composables/useMemoryGame.ts` | Ordenás los pasos del turno: bloquear, contar, sacar las cartas, comparar |
+| 3 | Predecí | `composables/useMemoryGame.ts` | ¿Qué pasa si el `watch` no mira "a fondo" (`deep`)? |
+| 4 | Huecos | `composables/useMemoryGame.ts` | Completás `restart` |
+
+**Para cerrar:** ¡jugá partidas completas! ¿En cuántos movimientos ganás?
 
 ## Si trabajás en tu compu
 
@@ -30,4 +30,4 @@ pnpm install
 pnpm dev
 ```
 
-Siguiente clase: las reglas (comparar pares y volver a tapar) y ¡a jugar!
+Siguiente clase: marcador y reloj.

@@ -1,46 +1,51 @@
-# 💡 Pistas — Clase 4
+# 💡 Pistas — Clase 5
 
 Usalas **en orden**: primero la 1. Si con esa no alcanza, la 2. La 3 casi es la respuesta.
 Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es programar.
 
 ---
 
-## Antes de empezar: los errores que vas a ver
+## Misión 1 · ¡A jugar!
 
-- **Pantalla "500" que dice `___ is not defined`.** Te quedó un hueco sin completar. Cuando lo completes y guardes, la página vuelve sola.
-- **`has already been declared`.** Te quedó una línea ⛔ provisoria: hay dos variables con el mismo nombre. Borrá la provisoria.
+**Ves un error que dice `'___' has already been declared`.** Es normal: quedan los dos huecos `___` del `const { … }`.
 
-## Misión 1 · La memoria del juego
+1. El tablero necesita la lista de cartas para dibujar. Cuando una carta avisa, alguien tiene que darla vuelta.
+2. Mirá el `return` de `useMemoryGame.ts`: ahí están los nombres de todo lo que da el cerebro.
+3. `const { cardList, flipCard, moves, restart } = …` y `<Board :card-list="cardList" @flip-card="flipCard" />`.
 
-1. `useMemoryGame` recibe los pares cuando lo llaman. Mirá la primera línea de la función: `useMemoryGame = (pares: CardSeed[])`.
-2. `buildDeck` necesita los pares para armar el mazo. Y una partida nueva empieza sin movimientos.
-3. `buildDeck(pares)` y `ref(0)`.
+**`useMemoryGame is not defined`.** El archivo tiene que estar en la carpeta `composables/`: así Nuxt lo encuentra solo.
 
-## Misión 2 · Lo que se calcula solo
+## Misión 2 · Las reglas del turno
 
-1. Un par son 2 cartas. Una carta encontrada tiene `matched: true`.
-2. `totalPairs` es la cantidad de cartas dividida por 2. `matchesFound` cuenta las cartas con `matched` y divide por 2. `isWin` compara lo encontrado con el total.
-3. `/ 2`, `card.matched` y `totalPairs.value`.
+1. Leé el paso "comparar": usa `a` y `b`. ¿En qué paso se crean `a` y `b`?
+2. "Bloquear" tiene que pasar antes de comparar: mientras se espera para tapar, nadie puede tocar otra carta.
+3. Un orden que funciona: bloquear → contar → sacar las dos cartas → comparar.
 
-**"Pares" muestra `NaN` o un número raro.** ¿Por cuánto estás dividiendo? Un par son 2 cartas.
+**Ves `Cannot access 'a' before initialization` en la consola.** Estás comparando antes de sacar las cartas del turno.
 
-## Misión 3 · Dar vuelta una carta
+**Después de encontrar un par, no puedo tocar más cartas.** "Bloquear" quedó después de "comparar": el juego desbloquea al encontrar el par y enseguida vuelve a bloquear.
 
-1. Tocá un botón: no pasa nada. Leé `flipCard` línea por línea. ¿Qué línea busca la carta?
-2. `cardList` es un `ref`: una caja. En el script, para usar lo que hay adentro, hay que abrirla.
-3. Falta `.value`: `cardList.value[payload.position]`.
+**Se pueden dar vuelta 3 cartas.** ¿Quién bloquea mientras se espera? `canFlip.value = false` va antes de comparar.
 
-**¿Por qué no dio error?** La caja cerrada no tiene una carta en el lugar `payload.position`: da `undefined`, y la línea siguiente dice "si no hay carta, salí". Por eso no pasa nada.
-
-## Misión 4 · Predecí
+## Misión 3 · Predecí
 
 1. Primero elegí tu predicción en el semáforo. No hay respuesta "mala": se predice para aprender.
-2. `isWin` es un `computed`. ¿Qué datos usa para calcularse?
-3. Un `computed` se recalcula solo cuando cambian los datos que usa. Nadie tiene que "actualizarlo".
+2. `flipCard` no reemplaza la lista `selection`: le agrega una carta con `push`. La lista por fuera sigue siendo la misma.
+3. Sin `deep`, el `watch` solo se entera si cambiás la lista entera. Con `deep: true` mira también lo de adentro.
+
+**Las cartas no se tapan nunca.** ¿Se dispara el `watch`? Poné un `console.log('watch')` adentro y mirá la consola. Si no aparece, falta `{ deep: true }`.
+
+**Volví a poner `deep` y el juego quedó raro.** Recargá la página (F5): empieza una partida nueva.
+
+## Misión 4 · Reiniciar la partida
+
+1. Reiniciar es volver a como estaba todo al empezar.
+2. Mirá cómo se crean arriba: `buildDeck(pares)`, `ref(0)`, `ref([])` y `ref(true)`. Acá no se crean de nuevo: se cambia lo que hay adentro con `.value`.
+3. `buildDeck(pares)`, `0`, `[]` y `true`.
 
 ---
 
 ## 🆘 Me quedé muy atrás
 
 Abrí la solución y seguí desde ahí:
-https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-4-solucion
+https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-5-solucion
