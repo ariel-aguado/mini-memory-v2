@@ -6,13 +6,14 @@
 // ❓ open responde "¿se ve la ventana?". seconds es una cantidad de segundos.
 //    bestScore es un número… o null, si todavía no hay récord.
 //
-// interface Props {
-//   open: ___
-//   moves: number
-//   seconds: ___
-//   bestScore: number | null
-// }
-// const props = defineProps<Props>()
+interface Props {
+  open: boolean
+  moves: number
+  seconds: number
+  bestScore: number | null
+}
+const props = defineProps<Props>()
+
 //
 // La parte 2 está en pages/index.vue.
 

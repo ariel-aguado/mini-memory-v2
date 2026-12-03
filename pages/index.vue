@@ -30,11 +30,11 @@ onMounted(() => {
 // ❓ onWin(() => { … }) es "avisame cuando ganes": lo de adentro pasa al ganar.
 //    ¿Qué línea abre el bloque y cuál lo cierra?
 //
-//   launchConfetti()
-// })
-//   modalOpen.value = true
-// onWin(() => {
-//   timerRunning.value = false
+onWin(() => {
+  timerRunning.value = false
+  launchConfetti()
+  modalOpen.value = true
+})
 //
 // ✅ Lo lograste si: al ganar, el reloj se detiene, hay confeti y se abre la ventana.
 
@@ -44,12 +44,13 @@ onMounted(() => {
 // ❓ La ventana compara tu tiempo con recordAnterior. Cuando compara, ¿qué valor tiene?
 // ✅ Lo lograste si: al ganar más rápido que tu récord aparece "¡Nuevo récord personal!".
 onWin(() => {
+  recordAnterior.value = bestScore.value
   if (bestScore.value === null || seconds.value < bestScore.value) {
     bestScore.value = seconds.value
     localStorage.setItem(STORAGE_KEY, String(seconds.value))
   }
-  recordAnterior.value = bestScore.value
 })
+
 
 // El reloj arranca con el primer clic de la partida.
 const handleFlipCard = (payload: { position: number; faceValue: string }): void => {
@@ -98,16 +99,15 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase7({ isWin, mo
          Y cuando aprietan "Jugar otra vez", ¿qué función de esta página arranca otra partida?
       ✅ Lo lograste si: al ganar aparece la ventana con tus movimientos y tu tiempo.
     -->
-    <!--
     <ResultsModal
-      :open="___"
+      :open="modalOpen"
       :moves="moves"
-      :seconds="___"
+      :seconds="seconds"
       :best-score="recordAnterior"
-      @play-again="___"
+      @play-again="handlePlayAgain"
       @close="modalOpen = false"
     />
-    -->
+
 
     <CursoMisionSemaforo
       class="mt-8"
