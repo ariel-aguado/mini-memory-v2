@@ -1,48 +1,43 @@
-# 💡 Pistas — Clase 7
+# 💡 Pistas — Clase 8
 
 Usalas **en orden**: primero la 1. Si con esa no alcanza, la 2. La 3 casi es la respuesta.
 Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es programar.
 
 ---
 
-## Misión 1 · La ventana de victoria
+## Misión 1 · Tus colores
 
-**Ves un error que dice `Unresolvable type`.** Quedan huecos `___` en la interface de `ResultsModal.vue`.
+1. `brand` es el nombre que usa todo el juego (`bg-brand-600`, `text-brand-700`…). No le cambies el nombre: cambiá qué paleta tiene.
+2. Las paletas que hay están en `paletas.js`: `paletas.verde`, `paletas.celeste`…
+3. `brand: paletas.verde,` (o la que elijas). Si no cambia el color, recargá la página.
 
-1. `open` responde sí o no. `seconds` es una cantidad.
-2. En la página: ¿qué variable dice si la ventana está abierta? ¿Dónde se guardan los segundos? ¿Qué función arranca otra partida?
-3. `open: boolean`, `seconds: number`. En la página: `:open="modalOpen"`, `:seconds="seconds"` y `@play-again="handlePlayAgain"`.
+**Los colores no cambian.** ¿Cambiaste el nombre `brand`? Tiene que seguir llamándose `brand`.
 
-**La ventana no aparece al ganar.** ¿Quién pone `modalOpen` en `true`? Mirá la Misión 2.
+## Misión 2 · Tus cartas
 
-## Misión 2 · El festejo
+1. Cada par es `{ "id": "…", "valor": "…" }`, y entre par y par va una coma. Después del último, no.
+2. Si la página se rompe al guardar, leé el error: dice en qué línea falta una coma o una comilla.
+3. Copiá un par que ande y cambiale solo lo que está entre comillas.
 
-1. `onWin(() => {` abre el bloque y `})` lo cierra. Lo demás va adentro.
-2. Adentro van las tres cosas que pasan al ganar: parar el reloj, tirar confeti y abrir la ventana.
-3. `onWin(() => {` · `timerRunning.value = false` · `launchConfetti()` · `modalOpen.value = true` · `})`.
+**El semáforo dice que un emoji está en dos pares.** Cada par necesita su propio `valor`. Si se repite, el juego deja juntar cartas de pares distintos.
 
-## Misión 3 · Predecí
+## Misión 3 · La fuente que faltaba
 
-1. Primero elegí tu predicción en el semáforo. No hay respuesta "mala": se predice para aprender.
-2. Nuxt arma la página dos veces: primero en el servidor y después en el navegador. ¿Hay `localStorage` en el servidor?
-3. Afuera de `onMounted`, la línea corre en el servidor y falla: error 500. Según la computadora, el mensaje dice `localStorage is not defined` o `Cannot read properties of undefined (reading 'getItem')`. Los dos quieren decir lo mismo: en el servidor no hay `localStorage`. `onMounted` corre solo en el navegador.
+1. `tailwind.config.js` pide la fuente en `fontFamily`. ¿Cómo se llama?
+2. El link de Google Fonts lleva el nombre de la fuente después de `family=`.
+3. `family=Inter:wght@400;600;700`. Cuando guardes `nuxt.config.ts`, el servidor se reinicia solo: esperá unos segundos.
 
+**Quiero otra fuente.** Elegila en [Google Fonts](https://fonts.google.com) y poné su nombre en 3 lugares: el link de `nuxt.config.ts` (los espacios van con `+`, por ejemplo `Comic+Neue`), `fontFamily` en `tailwind.config.js` y `font-family` en `assets/css/tailwind.css`.
 
-**La página quedó en "500" y no vuelve.** Devolvé la línea adentro de `onMounted`, guardá y recargá (F5).
+## Misión 4 · El reloj que no vuelve a 0
 
-## Misión 4 · El récord que nunca aparece
-
-1. La ventana dice "nuevo récord" si tu tiempo es menor que `recordAnterior`. Leé el `onWin` del récord: ¿cuándo se guarda `recordAnterior`?
-2. Para cuando se guarda `recordAnterior`, `bestScore` ya cambió: ya es tu tiempo nuevo. Tu tiempo nunca es menor que sí mismo.
-3. La línea `recordAnterior.value = bestScore.value` tiene que ir **primera**, antes del `if`.
-
-**Para probar sin jugar mil partidas:** F12 → Application → Local Storage → `mini-memory:best-score` → poné `999`. Recargá y ganá.
-
-**El récord se pierde al recargar.** ¿Lo guardaste o solo lo leíste? Hace falta `localStorage.setItem`.
+1. ¿Cuántas variables `seconds` hay? Una en la página y otra adentro de `Timer.vue`. Reiniciar pone en 0 la de la página, pero no la del reloj.
+2. Si la `key` de un componente cambia, Vue lo tira y arma uno nuevo, que empieza de cero. `partida` es un número que sube en cada partida.
+3. `partida.value += 1` en `handlePlayAgain` y `<Timer :key="partida" …>`.
 
 ---
 
 ## 🆘 Me quedé muy atrás
 
 Abrí la solución y seguí desde ahí:
-https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-7-solucion
+https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-8-solucion

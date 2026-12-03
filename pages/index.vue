@@ -4,7 +4,7 @@
 import { onMounted, ref } from 'vue'
 import cardsData from '~/assets/data/cards.json'
 import { launchConfetti } from '~/utils/confetti'
-import { useSemaforoClase7 } from '~/curso/semaforo-clase-7'
+import { useSemaforoClase8 } from '~/curso/semaforo-clase-8'
 
 const { cardList, moves, matchesFound, totalPairs, isWin, flipCard, restart, onWin } = useMemoryGame(cardsData.pares)
 
@@ -19,30 +19,20 @@ const recordAnterior = ref<number | null>(null) // el récord que había ANTES d
 const STORAGE_KEY = 'mini-memory:best-score'
 
 // 💾 Leer el récord guardado en el navegador (localStorage).
-// 🧩 MISIÓN 3 · Predecí (está en el semáforo): ¿qué pasa si esto se hace afuera de onMounted?
+// 📌 Clase 7 · Va adentro de onMounted: en el servidor no hay localStorage.
 onMounted(() => {
   const guardado = localStorage.getItem(STORAGE_KEY)
   if (guardado !== null) bestScore.value = Number(guardado)
 })
 
-// 🧩 MISIÓN 2 · El festejo (tipo B: ordenar)
-// Descomentá el bloque (Ctrl+/). Las 5 líneas están MEZCLADAS: ordenalas.
-// ❓ onWin(() => { … }) es "avisame cuando ganes": lo de adentro pasa al ganar.
-//    ¿Qué línea abre el bloque y cuál lo cierra?
-//
+// 📌 Clase 7 · El festejo: onWin(() => { … }) es "avisame cuando ganes".
 onWin(() => {
   timerRunning.value = false
   launchConfetti()
   modalOpen.value = true
 })
-//
-// ✅ Lo lograste si: al ganar, el reloj se detiene, hay confeti y se abre la ventana.
 
-// 🧩 MISIÓN 4 · El récord que nunca aparece (tipo C: bug a propósito)
-// Este bloque NO está comentado: ya funciona… casi. Ganá más rápido que tu récord:
-// el cartel "¡Nuevo récord personal!" no aparece nunca. Tiene UN error a propósito.
-// ❓ La ventana compara tu tiempo con recordAnterior. Cuando compara, ¿qué valor tiene?
-// ✅ Lo lograste si: al ganar más rápido que tu récord aparece "¡Nuevo récord personal!".
+// 📌 Clase 7 · El récord: primero se guarda el anterior, después se actualiza.
 onWin(() => {
   recordAnterior.value = bestScore.value
   if (bestScore.value === null || seconds.value < bestScore.value) {
@@ -51,6 +41,18 @@ onWin(() => {
   }
 })
 
+// 🧩 MISIÓN 4 · El reloj que no vuelve a 0 (tipo C: bug)
+// Jugá un rato y apretá "Reiniciar partida": el reloj se queda con el tiempo viejo.
+// ❓ ¿Cuántas variables seconds hay? Una en esta página… ¿y otra dónde?
+// El arreglo: darle al reloj una key que cambie en cada partida. Si la key cambia,
+// Vue tira el reloj viejo y arma uno nuevo, que empieza de 0.
+// 1. Descomentá la línea de abajo.
+// 2. En handlePlayAgain, descomentá la línea de partida y completá el hueco ___ .
+// 3. En el <template>, completá el hueco ___ de la key del <Timer>.
+//
+// const partida = ref(0)
+//
+// ✅ Lo lograste si: al reiniciar, el reloj vuelve a 00:00.
 
 // El reloj arranca con el primer clic de la partida.
 const handleFlipCard = (payload: { position: number; faceValue: string }): void => {
@@ -67,13 +69,14 @@ const handleTick = (value: number): void => {
 
 const handlePlayAgain = (): void => {
   modalOpen.value = false
+  // partida.value += ___
   restart()
   seconds.value = 0
   timerRunning.value = false
 }
 
 // 🛠️ El semáforo de misiones (herramienta del curso).
-const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase7({ isWin, moves, seconds, timerRunning })
+const { misiones, reiniciar } = useSemaforoClase8(moves)
 </script>
 
 <template>
@@ -85,20 +88,14 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase7({ isWin, mo
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
       <ScoreBoard :moves="moves" :matches-found="matchesFound" :total-pairs="totalPairs" :is-win="isWin" />
-      <Timer :running="timerRunning" @tick="handleTick" />
+      <Timer :key="___" :running="timerRunning" @tick="handleTick" />
     </div>
 
     <Board :card-list="cardList" @flip-card="handleFlipCard" />
 
     <button type="button" class="btn-primary mt-6" @click="handlePlayAgain">🔄 Reiniciar partida</button>
 
-    <!--
-      🧩 MISIÓN 1 · parte 2 de 2
-      Descomentá el bloque de abajo (todas sus líneas) y completá los 3 huecos ___ .
-      ❓ ¿Qué variable dice si la ventana está abierta? ¿Cuántos segundos tardaste?
-         Y cuando aprietan "Jugar otra vez", ¿qué función de esta página arranca otra partida?
-      ✅ Lo lograste si: al ganar aparece la ventana con tus movimientos y tu tiempo.
-    -->
+    <!-- 📌 Clase 7 · La ventana de victoria. Compara tu tiempo con el récord ANTERIOR. -->
     <ResultsModal
       :open="modalOpen"
       :moves="moves"
@@ -112,8 +109,6 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase7({ isWin, mo
     <CursoMisionSemaforo
       class="mt-8"
       :misiones="misiones"
-      @elegir="elegir"
-      @confirmar="confirmar"
       @reiniciar="reiniciar"
     />
   </div>

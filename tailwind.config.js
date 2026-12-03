@@ -1,3 +1,5 @@
+import { paletas } from './paletas.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -11,18 +13,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#f5f3ff',
-          100: '#ede9fe',
-          200: '#ddd6fe',
-          300: '#c4b5fd',
-          400: '#a78bfa',
-          500: '#8b5cf6',
-          600: '#7c3aed',
-          700: '#6d28d9',
-          800: '#5b21b6',
-          900: '#4c1d95',
-        },
+        // 🧩 MISIÓN 1 · Tus colores (tipo A: huecos)
+        // brand es la paleta de TODO el juego: botones, bordes, títulos y cartas.
+        // 1. Borrá la línea "provisoria".
+        // 2. Descomentá la línea de abajo y completá el hueco ___ con una paleta de paletas.js:
+        //    violeta, rojo, naranja, ambar, verde, turquesa, celeste, azul, rosa.
+        // ❓ ¿Cuál va con el tema de tus cartas?
+        brand: paletas.violeta, // ⛔ provisoria: borrá esta línea
+        // brand: paletas.___,
+        // ✅ Lo lograste si: todo el juego cambia de color (si no cambia, recargá la página).
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
