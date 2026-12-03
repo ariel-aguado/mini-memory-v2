@@ -1,42 +1,62 @@
 <script setup lang="ts">
-// 🧪 Banco de pruebas de la Clase 3.
-// Un mazo de prueba fijo (3 pares) para ver si Board.vue dibuja una carta
-// por cada elemento de la lista. En la Clase 5 este mazo va a salir del juego.
-import { useSemaforoClase3 } from '~/curso/semaforo-clase-3'
+// 🧪 Banco de pruebas de la Clase 4.
+// Todavía no usamos el tablero: probamos el cerebro del juego
+// (composables/useMemoryGame.ts) con botones simples.
+import cardsData from '~/assets/data/cards.json'
+import { useSemaforoClase4 } from '~/curso/semaforo-clase-4'
+
+const { cardList, moves, totalPairs, matchesFound, isWin, flipCard } = useMemoryGame(cardsData.pares)
 
 // 🛠️ El semáforo de misiones (herramienta del curso).
-const { tablero, misiones, registrarAviso, elegir, reiniciar } = useSemaforoClase3()
+const { misiones, elegir, reiniciar, puedeMarcar } = useSemaforoClase4({
+  cardList,
+  moves,
+  totalPairs,
+  matchesFound,
+  isWin,
+})
 
-// Cada objeto es una carta. Las dos cartas de un par tienen el mismo value
-// y distinta variant (1 y 2).
-const cartasDePrueba = [
-  { value: '🐶', variant: 1 as const, visible: false, position: 0, matched: false },
-  { value: '🐶', variant: 2 as const, visible: true, position: 1, matched: false },
-  { value: '🐱', variant: 1 as const, visible: false, position: 2, matched: false },
-  { value: '🐱', variant: 2 as const, visible: true, position: 3, matched: true },
-  { value: '🦁', variant: 1 as const, visible: false, position: 4, matched: false },
-  { value: '🦁', variant: 2 as const, visible: false, position: 5, matched: false },
-  { value: '🐸', variant: 1 as const, visible: false, position: 6, matched: false },
-  { value: '🐸', variant: 2 as const, visible: false, position: 7, matched: false },
-]
-
-// Esta función se ejecuta cuando el tablero avisa que tocaron una carta.
-const logFlip = (payload: { position: number; faceValue: string }): void => {
-  console.log('flip-card', payload)
-  registrarAviso()
+// 🧩 MISIÓN 4 · Predecí (está en el semáforo)
+// Este botón marca todas las cartas como encontradas. No toca isWin.
+const marcarTodas = (): void => {
+  cardList.value.forEach((card) => {
+    card.matched = true
+  })
 }
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center gap-8 p-8">
-    <h1 class="text-2xl font-bold text-brand-700">🧩 Probando Board.vue</h1>
+  <div class="min-h-screen flex flex-col items-center justify-center gap-6 p-8">
+    <h1 class="text-2xl font-bold text-brand-700">🧠 Probando useMemoryGame.ts</h1>
 
-    <div ref="tablero" class="w-full">
-      <Board :card-list="cartasDePrueba" @flip-card="logFlip" />
+    <p class="text-brand-700">
+      Movimientos: <strong>{{ moves }}</strong> · Pares: <strong>{{ matchesFound }} de {{ totalPairs }}</strong> ·
+      ¿Ganaste?: <strong>{{ isWin ? 'sí 🏆' : 'no' }}</strong>
+    </p>
+
+    <div class="flex gap-2 flex-wrap justify-center max-w-md">
+      <button
+        v-for="card in cardList"
+        :key="card.position"
+        type="button"
+        class="btn-primary"
+        @click="flipCard({ position: card.position, faceValue: card.value })"
+      >
+        {{ card.visible || card.matched ? card.value : '?' }}
+      </button>
     </div>
+
+    <button
+      type="button"
+      class="rounded-lg border border-brand-300 bg-white px-4 py-2 text-sm text-brand-700 disabled:opacity-40"
+      :disabled="!puedeMarcar"
+      @click="marcarTodas"
+    >
+      ✅ Marcar todas como encontradas
+    </button>
 
     <CursoMisionSemaforo :misiones="misiones" @elegir="elegir" @reiniciar="reiniciar" />
 
-    <p class="text-sm text-brand-400">Abrí la consola del navegador (F12) para ver los avisos del tablero.</p>
+    <p class="text-sm text-brand-400">Esto es solo para probar la lógica: el tablero de verdad vuelve en la Clase 5.</p>
   </div>
 </template>

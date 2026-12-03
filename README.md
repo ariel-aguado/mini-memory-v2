@@ -1,28 +1,27 @@
-# 🧩 Mini Memory — Clase 3: El tablero
+# 🧩 Mini Memory — Clase 4: La memoria del juego
 
-Hoy el tablero aprende a **dibujar una carta por cada elemento de una lista** (`v-for`)
-y a **pasarle a la página el aviso** de la carta que tocaron.
+Hoy el juego aprende a **recordar** (el mazo y los movimientos, con `ref`),
+a **calcular solo** (pares encontrados y victoria, con `computed`) y a **dar vuelta una carta**.
 
-> **Idea clave:** no escribís seis cartas. Escribís una regla, y los datos deciden cuántas hay.
+> **Idea clave:** cambiás el dato y la pantalla se entera sola.
+> **Regla del `.value`:** en el script se abre la caja (`moves.value`); en el template, Vue la abre solo (`{{ moves }}`).
 
 ## Cómo se trabaja
 
-1. Abrí `components/Board.vue`. Cada **🧩 MISIÓN** es un bloque de código comentado.
-2. Seleccioná el bloque y apretá **Ctrl+/** (Cmd+/ en Mac) para descomentarlo.
-3. Resolvé el desafío del bloque: completar huecos `___`, ordenar líneas o predecir.
-4. Guardá (**Ctrl+S**) y mirá el **🚦 semáforo** de la página:
-   - ⚪ pendiente · 🟡 en curso · 🟢 ¡lograda!
+1. Abrí `composables/useMemoryGame.ts`. Cada **🧩 MISIÓN** es un bloque de código comentado.
+2. Borrá las líneas **⛔ provisorias** de la misión, seleccioná el bloque y apretá **Ctrl+/** (Cmd+/ en Mac).
+3. Resolvé el desafío: completar huecos `___`, encontrar un error o predecir.
+4. Guardá (**Ctrl+S**) y mirá el **🚦 semáforo** de la página.
 5. ¿Te trabaste? Abrí [`PISTAS.md`](./PISTAS.md) y usá las pistas **en orden**.
 
 ## Las misiones
 
 | # | Tipo | Qué hacés |
 |---|---|---|
-| 1 | Huecos | El tablero recibe la lista y repite la carta con `v-for` (en el script y en el template) |
-| 2 | Ordenar | Ordenás las líneas que pasan el aviso de la carta a la página |
-| 3 | Predecí | Adivinás qué hace falta para tener 8 cartas, y lo probás en `pages/index.vue` |
-
-**Para cerrar:** cambiá los emojis de `cartasDePrueba` por los de tu tema.
+| 1 | Huecos | El juego guarda el mazo y los movimientos (`ref`) |
+| 2 | Huecos | Pares, pares encontrados y victoria se calculan solos (`computed`) |
+| 3 | Bug a propósito | `flipCard` no da vuelta ninguna carta: encontrá por qué |
+| 4 | Predecí | ¿Qué pasa con `isWin` si marcás todas las cartas como encontradas? |
 
 ## Si trabajás en tu compu
 
@@ -31,4 +30,4 @@ pnpm install
 pnpm dev
 ```
 
-Siguiente clase: la memoria del juego (qué cartas están dadas vuelta).
+Siguiente clase: las reglas (comparar pares y volver a tapar) y ¡a jugar!

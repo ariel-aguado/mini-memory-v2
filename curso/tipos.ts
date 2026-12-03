@@ -10,4 +10,6 @@ export interface Mision {
   // Solo para misiones de tipo "Predecí": las respuestas posibles.
   opciones?: string[]
   elegida?: string | null
+  // Un botón para avisar algo que el semáforo no puede ver solo.
+  confirmar?: string
 }
