@@ -20,7 +20,7 @@ interface Props {
 // Descomentá la línea de abajo (Ctrl+/) y completá el hueco ___ .
 // ❓ ¿Cómo se llama la interface que dice qué recibe el tablero?
 //
-// defineProps<___>()
+defineProps<Props>()
 //
 // La parte 2 está abajo, en el <template>.
 
@@ -29,14 +29,13 @@ interface Props {
 // 2. Descomentá el bloque. Las 6 líneas están MEZCLADAS: ordenalas.
 // ❓ Primero se declara el evento del tablero (emit), después la función que lo usa.
 //    Fijate qué línea abre cada bloque { y cuál lo cierra }.
-const onSelectCard = (_payload: unknown): void => {} // ⛔ provisoria: borrá esta línea
 //
-//   emit('flip-card', payload)
-// const emit = defineEmits<{
-// }
-//   (e: 'flip-card', payload: { position: number; faceValue: string }): void
-// const onSelectCard = (payload: { position: number; faceValue: string }): void => {
-// }>()
+const emit = defineEmits<{
+  (e: 'flip-card', payload: { position: number; faceValue: string }): void
+}>()
+const onSelectCard = (payload: { position: number; faceValue: string }): void => {
+  emit('flip-card', payload)
+}
 //
 // ✅ Lo lograste si: al tocar una carta boca abajo, la Misión 2 se pone en verde
 //    y en la consola (F12) aparece "flip-card".
@@ -58,16 +57,14 @@ const onSelectCard = (_payload: unknown): void => {} // ⛔ provisoria: borrá e
          En cartasDePrueba, ¿qué dato es distinto en las 6 cartas?
       ✅ Lo lograste si: se ven 6 cartas y en el semáforo la Misión 1 está en verde.
     -->
-    <!--
     <GameCard
-      v-for="___ in cardList"
-      :key="___"
+      v-for="card in cardList"
+      :key="card.position"
       :value="card.value"
       :visible="card.visible"
       :matched="card.matched"
       :position="card.position"
       @select-card="onSelectCard"
     />
-    -->
   </section>
 </template>

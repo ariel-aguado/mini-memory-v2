@@ -16,6 +16,8 @@ const cartasDePrueba = [
   { value: '🐱', variant: 2 as const, visible: true, position: 3, matched: true },
   { value: '🦁', variant: 1 as const, visible: false, position: 4, matched: false },
   { value: '🦁', variant: 2 as const, visible: false, position: 5, matched: false },
+  { value: '🐸', variant: 1 as const, visible: false, position: 6, matched: false },
+  { value: '🐸', variant: 2 as const, visible: false, position: 7, matched: false },
 ]
 
 // Esta función se ejecuta cuando el tablero avisa que tocaron una carta.
