@@ -29,30 +29,19 @@ const stop = (): void => {
   }
 }
 
-// 🧩 MISIÓN 2 · Arrancar el reloj (tipo A: huecos)
-// 1. Borrá la línea "provisoria".
-// 2. Descomentá el bloque y completá los 2 huecos ___ .
-// ❓ ¿De a cuánto sube el reloj cada vez? ¿Cada cuántos milisegundos? (1 segundo = 1000 ms)
-//
+// 📌 Clase 6 · Arrancar el reloj: un setInterval que suma 1 cada 1000 ms.
+// La guarda 🛡️ evita que arranquen dos relojes a la vez.
 const start = (): void => {
-  if (intervalId !== null) return // 🛡️ la guarda: si ya hay un reloj andando, no arranca otro
+  if (intervalId !== null) return
   intervalId = setInterval(() => {
     seconds.value += 1
     emit('tick', seconds.value)
   }, 1000)
 }
 
-//
-// ✅ Lo vas a ver andando después de la Misión 3.
-
-// 🧩 MISIÓN 3 · El reloj no arranca (tipo C: bug a propósito)
-// Este watch NO está comentado: ya está funcionando… mal. Tiene UN error a propósito.
-// ❓ ¿Vue está vigilando la prop, o una foto de cómo estaba la prop al empezar?
-//    Compará con el watch de useMemoryGame.ts: ¿qué le pasamos ahí?
-// ✅ Lo lograste si: el reloj empieza a contar con el primer clic de la partida.
+// 📌 Clase 6 · Vigilar una prop: se le pasa una función que la lee cada vez.
 watch(
   () => props.running,
-
   (running) => {
     if (running) {
       start()

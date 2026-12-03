@@ -2,10 +2,7 @@
 // 📊 ScoreBoard — el marcador: movimientos, pares y estado de la partida.
 // No calcula nada: muestra lo que le pasa la página (props).
 
-// 🧩 MISIÓN 1 · El marcador (tipo A: huecos) — parte 1 de 2
-// Descomentá el bloque (Ctrl+/) y completá los 2 huecos ___ .
-// ❓ moves es una cantidad. ¿Qué tipo de dato es? ¿Y isWin, que responde sí o no?
-//
+// 📌 Clase 6 · Lo que recibe el marcador (props).
 interface Props {
   moves: number
   matchesFound: number
@@ -13,8 +10,6 @@ interface Props {
   isWin: boolean
 }
 defineProps<Props>()
-//
-// La parte 2 está abajo, en el <template>.
 </script>
 
 <template>
@@ -39,12 +34,7 @@ defineProps<Props>()
 
     <div class="h-10 w-px bg-brand-200" aria-hidden="true" />
 
-    <!--
-      🧩 MISIÓN 1 · parte 2 de 2: completá el hueco ___ del v-if.
-      ❓ ¿Qué prop dice si ganaste? Si es verdadera se ve "¡Victoria!"; si no, el v-else.
-      ⚠️ El v-if y el v-else tienen que ir pegados: nada en el medio.
-      ✅ Lo lograste si: el marcador muestra los movimientos, los pares y "Jugando".
-    -->
+    <!-- 📌 Clase 6 · v-if y v-else van pegados: se ve uno o el otro. -->
     <div class="flex flex-col items-center min-w-[80px]">
       <span class="text-xs uppercase tracking-wider text-brand-500 font-semibold">Estado</span>
       <span v-if="isWin"

@@ -1,44 +1,48 @@
-# 💡 Pistas — Clase 6
+# 💡 Pistas — Clase 7
 
 Usalas **en orden**: primero la 1. Si con esa no alcanza, la 2. La 3 casi es la respuesta.
 Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es programar.
 
 ---
 
-## Misión 1 · El marcador
+## Misión 1 · La ventana de victoria
 
-**Ves un error que dice `Unresolvable type`.** Quedan huecos `___` en la interface.
+**Ves un error que dice `Unresolvable type`.** Quedan huecos `___` en la interface de `ResultsModal.vue`.
 
-1. `moves` es una cantidad: ¿texto, número o sí/no? `isWin` responde sí o no.
-2. Mirá las props que ya están completas: `matchesFound: number`.
-3. `moves: number` e `isWin: boolean`. Y en el template: `v-if="isWin"`.
+1. `open` responde sí o no. `seconds` es una cantidad.
+2. En la página: ¿qué variable dice si la ventana está abierta? ¿Dónde se guardan los segundos? ¿Qué función arranca otra partida?
+3. `open: boolean`, `seconds: number`. En la página: `:open="modalOpen"`, `:seconds="seconds"` y `@play-again="handlePlayAgain"`.
 
-**`v-else` da error.** ¿Qué hay entre el `v-if` y el `v-else`? Tienen que ir pegados, sin nada en el medio.
+**La ventana no aparece al ganar.** ¿Quién pone `modalOpen` en `true`? Mirá la Misión 2.
 
-## Misión 2 · Arrancar el reloj
+## Misión 2 · El festejo
 
-1. El reloj sube de a un segundo. `setInterval` recibe qué hacer y cada cuánto, en milisegundos.
-2. Un segundo son 1000 milisegundos.
-3. `seconds.value += 1` y `}, 1000)`.
+1. `onWin(() => {` abre el bloque y `})` lo cierra. Lo demás va adentro.
+2. Adentro van las tres cosas que pasan al ganar: parar el reloj, tirar confeti y abrir la ventana.
+3. `onWin(() => {` · `timerRunning.value = false` · `launchConfetti()` · `modalOpen.value = true` · `})`.
 
-## Misión 3 · El reloj no arranca
-
-1. Tocá una carta: el reloj no se mueve. Mirá la terminal (donde corre `pnpm dev`): ¿dice `Invalid watch source: false`?
-
-2. `props.running` es un valor (`true` o `false`) en el momento en que se escribe: una foto. Vue necesita algo que pueda volver a mirar.
-3. Pasale una función que lea la prop cada vez: `watch(() => props.running, …)`.
-
-## Misión 4 · Predecí
+## Misión 3 · Predecí
 
 1. Primero elegí tu predicción en el semáforo. No hay respuesta "mala": se predice para aprender.
-2. Cada `start()` sin guarda crea un `setInterval` nuevo. ¿Cuántos quedan sumando a la vez?
-3. Dos relojes suman 2 por segundo. La guarda `if (intervalId !== null) return` evita el segundo.
+2. Nuxt arma la página dos veces: primero en el servidor y después en el navegador. ¿Hay `localStorage` en el servidor?
+3. Afuera de `onMounted`, la línea corre en el servidor y falla: error 500. Según la computadora, el mensaje dice `localStorage is not defined` o `Cannot read properties of undefined (reading 'getItem')`. Los dos quieren decir lo mismo: en el servidor no hay `localStorage`. `onMounted` corre solo en el navegador.
 
-**Volví a poner la guarda y el reloj sigue raro.** Quedó un reloj viejo andando "en el aire". Recargá la página (F5).
+
+**La página quedó en "500" y no vuelve.** Devolvé la línea adentro de `onMounted`, guardá y recargá (F5).
+
+## Misión 4 · El récord que nunca aparece
+
+1. La ventana dice "nuevo récord" si tu tiempo es menor que `recordAnterior`. Leé el `onWin` del récord: ¿cuándo se guarda `recordAnterior`?
+2. Para cuando se guarda `recordAnterior`, `bestScore` ya cambió: ya es tu tiempo nuevo. Tu tiempo nunca es menor que sí mismo.
+3. La línea `recordAnterior.value = bestScore.value` tiene que ir **primera**, antes del `if`.
+
+**Para probar sin jugar mil partidas:** F12 → Application → Local Storage → `mini-memory:best-score` → poné `999`. Recargá y ganá.
+
+**El récord se pierde al recargar.** ¿Lo guardaste o solo lo leíste? Hace falta `localStorage.setItem`.
 
 ---
 
 ## 🆘 Me quedé muy atrás
 
 Abrí la solución y seguí desde ahí:
-https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-6-solucion
+https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-7-solucion
