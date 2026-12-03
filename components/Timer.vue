@@ -33,15 +33,15 @@ const stop = (): void => {
 // 1. Borrá la línea "provisoria".
 // 2. Descomentá el bloque y completá los 2 huecos ___ .
 // ❓ ¿De a cuánto sube el reloj cada vez? ¿Cada cuántos milisegundos? (1 segundo = 1000 ms)
-const start = (): void => {} // ⛔ provisoria: borrá esta línea
 //
-// const start = (): void => {
-//   if (intervalId !== null) return // 🛡️ la guarda: si ya hay un reloj andando, no arranca otro
-//   intervalId = setInterval(() => {
-//     seconds.value += ___
-//     emit('tick', seconds.value)
-//   }, ___)
-// }
+const start = (): void => {
+  if (intervalId !== null) return // 🛡️ la guarda: si ya hay un reloj andando, no arranca otro
+  intervalId = setInterval(() => {
+    seconds.value += 1
+    emit('tick', seconds.value)
+  }, 1000)
+}
+
 //
 // ✅ Lo vas a ver andando después de la Misión 3.
 
@@ -51,7 +51,8 @@ const start = (): void => {} // ⛔ provisoria: borrá esta línea
 //    Compará con el watch de useMemoryGame.ts: ¿qué le pasamos ahí?
 // ✅ Lo lograste si: el reloj empieza a contar con el primer clic de la partida.
 watch(
-  props.running,
+  () => props.running,
+
   (running) => {
     if (running) {
       start()

@@ -6,13 +6,13 @@
 // Descomentá el bloque (Ctrl+/) y completá los 2 huecos ___ .
 // ❓ moves es una cantidad. ¿Qué tipo de dato es? ¿Y isWin, que responde sí o no?
 //
-// interface Props {
-//   moves: ___
-//   matchesFound: number
-//   totalPairs: number
-//   isWin: ___
-// }
-// defineProps<Props>()
+interface Props {
+  moves: number
+  matchesFound: number
+  totalPairs: number
+  isWin: boolean
+}
+defineProps<Props>()
 //
 // La parte 2 está abajo, en el <template>.
 </script>
@@ -47,7 +47,8 @@
     -->
     <div class="flex flex-col items-center min-w-[80px]">
       <span class="text-xs uppercase tracking-wider text-brand-500 font-semibold">Estado</span>
-      <span v-if="___" class="text-lg sm:text-xl font-bold text-green-600">🏆 ¡Victoria!</span>
+      <span v-if="isWin"
+ class="text-lg sm:text-xl font-bold text-green-600">🏆 ¡Victoria!</span>
       <span v-else class="text-lg sm:text-xl font-bold text-brand-700">🎯 Jugando</span>
     </div>
   </div>
