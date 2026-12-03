@@ -60,24 +60,18 @@ export const useMemoryGame = (pares: CardSeed[]) => {
     selection.value.push(payload)
   }
 
-  // 🧩 MISIÓN 2 · Las reglas del turno (tipo B: ordenar)
-  // Descomentá el bloque (Ctrl+/). Adentro hay 4 pasos marcados con 👉: están MEZCLADOS.
-  // Ordenalos moviendo cada paso con su línea 👉 (Alt+↑ / Alt+↓ mueve una línea).
-  // ❓ Para comparar las dos cartas, primero hay que sacarlas del turno: a y b.
-  // ❓ Mientras se espera para taparlas, nadie puede tocar otra carta.
-  //
+  // 📌 Clase 5 · Las reglas del turno: cuando hay 2 cartas en el turno,
+  // bloquear → contar → sacar las cartas → comparar. Iguales: quedan encontradas.
+  // Distintas: se tapan al segundo. { deep: true } mira también adentro del array.
   watch(
     selection,
     (current) => {
       if (current.length !== 2) return
 
-      // 👉 bloquear: nadie puede tocar otra carta
       canFlip.value = false
-      // 👉 contar el movimiento
       moves.value += 1
-      // 👉 sacar las dos cartas del turno
       const [a, b] = current
-      // 👉 comparar: si son iguales quedan encontradas; si no, se tapan al segundo
+
       if (a.faceValue === b.faceValue) {
         cardList.value[a.position].matched = true
         cardList.value[b.position].matched = true
@@ -92,26 +86,16 @@ export const useMemoryGame = (pares: CardSeed[]) => {
         }, 1000)
       }
     },
-
     { deep: true },
   )
-  //
-  // ✅ Lo lograste si: dos cartas iguales quedan con ✓ y dos distintas se tapan al segundo.
 
-  // 🧩 MISIÓN 4 · Reiniciar la partida (tipo A: huecos)
-  // 1. Borrá la línea "provisoria".
-  // 2. Descomentá el bloque y completá los 4 huecos ___ : todo vuelve a como estaba al empezar.
-  // ❓ Mirá arriba cómo se crean cardList, moves, selection y canFlip.
-  //
+  // 📌 Clase 5 · Reiniciar: todo vuelve a como estaba al empezar.
   const restart = (): void => {
     cardList.value = buildDeck(pares)
     moves.value = 0
     selection.value = []
     canFlip.value = true
   }
-
-  //
-  // ✅ Lo lograste si: después de jugar, "Reiniciar partida" tapa todo, baraja y pone 0 movimientos.
 
   // Avisa a quien se haya anotado con onWin cuando isWin pasa a true.
   watch(isWin, (won) => {

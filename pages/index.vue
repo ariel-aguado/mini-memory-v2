@@ -1,42 +1,56 @@
 <script setup lang="ts">
-// 🎮 La página del juego: junta el cerebro (useMemoryGame) con el tablero (Board).
-// El tablero y el cerebro no se conocen: la página les pasa los datos y los avisos.
+// 🎮 La página del juego: junta el cerebro (useMemoryGame) con el tablero,
+// el marcador y el reloj. Ninguno de ellos se conoce: la página los conecta.
+import { ref } from 'vue'
 import cardsData from '~/assets/data/cards.json'
-import { useSemaforoClase5 } from '~/curso/semaforo-clase-5'
+import { useSemaforoClase6 } from '~/curso/semaforo-clase-6'
 
-// 🧩 MISIÓN 1 · ¡A jugar! (tipo A: huecos) — parte 1 de 2
-// 1. Borrá la línea "provisoria".
-// 2. Descomentá la línea de abajo y completá los 2 huecos ___ .
-// ❓ ¿Qué le da el cerebro al tablero para dibujar? ¿Y qué función da vuelta una carta?
-//    Mirá el return de composables/useMemoryGame.ts.
-//
-const { cardList, flipCard, moves, restart } = useMemoryGame(cardsData.pares)
-//
-// La parte 2 está abajo, en el <template>.
+// 📌 Clase 5 · Todo lo que da el cerebro del juego.
+const { cardList, moves, matchesFound, totalPairs, isWin, flipCard, restart } = useMemoryGame(cardsData.pares)
+
+// ⏱️ El reloj: la página guarda los segundos y si está andando.
+const seconds = ref(0)
+const timerRunning = ref(false)
+
+// El reloj arranca con el primer clic de la partida.
+const handleFlipCard = (payload: { position: number; faceValue: string }): void => {
+  if (!timerRunning.value && moves.value === 0) {
+    timerRunning.value = true
+  }
+  flipCard(payload)
+}
+
+// Cada segundo, el reloj avisa cuántos van.
+const handleTick = (value: number): void => {
+  seconds.value = value
+}
+
+const handlePlayAgain = (): void => {
+  restart()
+  seconds.value = 0
+  timerRunning.value = false
+}
 
 // 🛠️ El semáforo de misiones (herramienta del curso).
-const { misiones, elegir, reiniciar } = useSemaforoClase5(moves)
+const { misiones, elegir, reiniciar } = useSemaforoClase6({ moves, matchesFound, totalPairs, isWin, seconds, timerRunning })
 </script>
 
 <template>
   <div class="min-h-screen flex flex-col items-center px-4 py-8 sm:py-12">
-    <header class="text-center mb-6">
+    <header class="text-center mb-8">
       <h1 class="text-4xl sm:text-5xl font-bold text-brand-700 mb-2">🧩 Mini Memory</h1>
       <p class="text-brand-500">Encontrá todos los pares</p>
     </header>
 
-    <p class="mb-4 text-brand-700">Movimientos: <strong>{{ moves }}</strong></p>
+    <div class="flex flex-wrap justify-center gap-4 mb-6">
+      <ScoreBoard :moves="moves" :matches-found="matchesFound" :total-pairs="totalPairs" :is-win="isWin" />
+      <Timer :running="timerRunning" @tick="handleTick" />
+    </div>
 
-    <!--
-      🧩 MISIÓN 1 · parte 2 de 2
-      Descomentá la línea del <Board> (Ctrl+/) y completá los 2 huecos ___ .
-      ❓ :card-list le BAJA datos al tablero. @flip-card ESCUCHA su aviso: ¿qué función lo atiende?
-      ✅ Lo lograste si: aparece el tablero con 12 cartas y al tocar una se da vuelta.
-    -->
-    <Board :card-list="cardList" @flip-card="flipCard" />
+    <!-- 📌 Clase 5 · El tablero recibe el mazo y avisa cuando tocan una carta. -->
+    <Board :card-list="cardList" @flip-card="handleFlipCard" />
 
-
-    <button type="button" class="btn-primary mt-6" @click="restart">🔄 Reiniciar partida</button>
+    <button type="button" class="btn-primary mt-6" @click="handlePlayAgain">🔄 Reiniciar partida</button>
 
     <CursoMisionSemaforo class="mt-8" :misiones="misiones" @elegir="elegir" @reiniciar="reiniciar" />
   </div>

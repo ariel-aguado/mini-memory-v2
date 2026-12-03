@@ -1,51 +1,44 @@
-# 💡 Pistas — Clase 5
+# 💡 Pistas — Clase 6
 
 Usalas **en orden**: primero la 1. Si con esa no alcanza, la 2. La 3 casi es la respuesta.
 Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es programar.
 
 ---
 
-## Misión 1 · ¡A jugar!
+## Misión 1 · El marcador
 
-**Ves un error que dice `'___' has already been declared`.** Es normal: quedan los dos huecos `___` del `const { … }`.
+**Ves un error que dice `Unresolvable type`.** Quedan huecos `___` en la interface.
 
-1. El tablero necesita la lista de cartas para dibujar. Cuando una carta avisa, alguien tiene que darla vuelta.
-2. Mirá el `return` de `useMemoryGame.ts`: ahí están los nombres de todo lo que da el cerebro.
-3. `const { cardList, flipCard, moves, restart } = …` y `<Board :card-list="cardList" @flip-card="flipCard" />`.
+1. `moves` es una cantidad: ¿texto, número o sí/no? `isWin` responde sí o no.
+2. Mirá las props que ya están completas: `matchesFound: number`.
+3. `moves: number` e `isWin: boolean`. Y en el template: `v-if="isWin"`.
 
-**`useMemoryGame is not defined`.** El archivo tiene que estar en la carpeta `composables/`: así Nuxt lo encuentra solo.
+**`v-else` da error.** ¿Qué hay entre el `v-if` y el `v-else`? Tienen que ir pegados, sin nada en el medio.
 
-## Misión 2 · Las reglas del turno
+## Misión 2 · Arrancar el reloj
 
-1. Leé el paso "comparar": usa `a` y `b`. ¿En qué paso se crean `a` y `b`?
-2. "Bloquear" tiene que pasar antes de comparar: mientras se espera para tapar, nadie puede tocar otra carta.
-3. Un orden que funciona: bloquear → contar → sacar las dos cartas → comparar.
+1. El reloj sube de a un segundo. `setInterval` recibe qué hacer y cada cuánto, en milisegundos.
+2. Un segundo son 1000 milisegundos.
+3. `seconds.value += 1` y `}, 1000)`.
 
-**Ves `Cannot access 'a' before initialization` en la consola.** Estás comparando antes de sacar las cartas del turno.
+## Misión 3 · El reloj no arranca
 
-**Después de encontrar un par, no puedo tocar más cartas.** "Bloquear" quedó después de "comparar": el juego desbloquea al encontrar el par y enseguida vuelve a bloquear.
+1. Tocá una carta: el reloj no se mueve. Mirá la terminal (donde corre `pnpm dev`): ¿dice `Invalid watch source: false`?
 
-**Se pueden dar vuelta 3 cartas.** ¿Quién bloquea mientras se espera? `canFlip.value = false` va antes de comparar.
+2. `props.running` es un valor (`true` o `false`) en el momento en que se escribe: una foto. Vue necesita algo que pueda volver a mirar.
+3. Pasale una función que lea la prop cada vez: `watch(() => props.running, …)`.
 
-## Misión 3 · Predecí
+## Misión 4 · Predecí
 
 1. Primero elegí tu predicción en el semáforo. No hay respuesta "mala": se predice para aprender.
-2. `flipCard` no reemplaza la lista `selection`: le agrega una carta con `push`. La lista por fuera sigue siendo la misma.
-3. Sin `deep`, el `watch` solo se entera si cambiás la lista entera. Con `deep: true` mira también lo de adentro.
+2. Cada `start()` sin guarda crea un `setInterval` nuevo. ¿Cuántos quedan sumando a la vez?
+3. Dos relojes suman 2 por segundo. La guarda `if (intervalId !== null) return` evita el segundo.
 
-**Las cartas no se tapan nunca.** ¿Se dispara el `watch`? Poné un `console.log('watch')` adentro y mirá la consola. Si no aparece, falta `{ deep: true }`.
-
-**Volví a poner `deep` y el juego quedó raro.** Recargá la página (F5): empieza una partida nueva.
-
-## Misión 4 · Reiniciar la partida
-
-1. Reiniciar es volver a como estaba todo al empezar.
-2. Mirá cómo se crean arriba: `buildDeck(pares)`, `ref(0)`, `ref([])` y `ref(true)`. Acá no se crean de nuevo: se cambia lo que hay adentro con `.value`.
-3. `buildDeck(pares)`, `0`, `[]` y `true`.
+**Volví a poner la guarda y el reloj sigue raro.** Quedó un reloj viejo andando "en el aire". Recargá la página (F5).
 
 ---
 
 ## 🆘 Me quedé muy atrás
 
 Abrí la solución y seguí desde ahí:
-https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-5-solucion
+https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-6-solucion
