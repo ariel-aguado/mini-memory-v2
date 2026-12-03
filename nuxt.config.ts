@@ -15,18 +15,11 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Memory Game construido con Nuxt 4 + Vue 3 + TailwindCSS' },
       ],
-      // 🧩 MISIÓN 3 · La fuente que faltaba (tipo A: huecos)
-      // tailwind.config.js pide la fuente Inter, pero nadie la descarga: el navegador usa otra.
-      // Descomentá el bloque (Ctrl+/) y completá el hueco ___ con el nombre de la fuente.
-      // ❓ ¿Qué fuente dice fontFamily en tailwind.config.js?
-      //
+      // 📌 Clase 8 · La fuente que pide tailwind.config.js, descargada de Google Fonts.
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' },
       ],
-      //
-
-      // ✅ Lo lograste si: la Misión 3 se pone en verde (el servidor se reinicia solo: esperá unos segundos).
     },
   },
 })

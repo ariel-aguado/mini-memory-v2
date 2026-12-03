@@ -13,15 +13,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 🧩 MISIÓN 1 · Tus colores (tipo A: huecos)
-        // brand es la paleta de TODO el juego: botones, bordes, títulos y cartas.
-        // 1. Borrá la línea "provisoria".
-        // 2. Descomentá la línea de abajo y completá el hueco ___ con una paleta de paletas.js:
-        //    violeta, rojo, naranja, ambar, verde, turquesa, celeste, azul, rosa.
-        // ❓ ¿Cuál va con el tema de tus cartas?
+        // 📌 Clase 8 · La paleta de todo el juego. Las opciones están en paletas.js.
         brand: paletas.verde,
 
-        // ✅ Lo lograste si: todo el juego cambia de color (si no cambia, recargá la página).
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

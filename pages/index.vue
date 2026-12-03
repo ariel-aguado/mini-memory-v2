@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // 🎮 La página del juego: junta el cerebro (useMemoryGame) con el tablero,
 // el marcador, el reloj y la ventana de victoria.
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import cardsData from '~/assets/data/cards.json'
 import { launchConfetti } from '~/utils/confetti'
-import { useSemaforoClase8 } from '~/curso/semaforo-clase-8'
+import { useSemaforoClase9 } from '~/curso/semaforo-clase-9'
 
 const { cardList, moves, matchesFound, totalPairs, isWin, flipCard, restart, onWin } = useMemoryGame(cardsData.pares)
 
@@ -41,18 +41,8 @@ onWin(() => {
   }
 })
 
-// 🧩 MISIÓN 4 · El reloj que no vuelve a 0 (tipo C: bug)
-// Jugá un rato y apretá "Reiniciar partida": el reloj se queda con el tiempo viejo.
-// ❓ ¿Cuántas variables seconds hay? Una en esta página… ¿y otra dónde?
-// El arreglo: darle al reloj una key que cambie en cada partida. Si la key cambia,
-// Vue tira el reloj viejo y arma uno nuevo, que empieza de 0.
-// 1. Descomentá la línea de abajo.
-// 2. En handlePlayAgain, descomentá la línea de partida y completá el hueco ___ .
-// 3. En el <template>, completá el hueco ___ de la key del <Timer>.
-//
+// 📌 Clase 8 · La key del reloj cambia en cada partida: Vue arma un reloj nuevo, que empieza de 0.
 const partida = ref(0)
-//
-// ✅ Lo lograste si: al reiniciar, el reloj vuelve a 00:00.
 
 // El reloj arranca con el primer clic de la partida.
 const handleFlipCard = (payload: { position: number; faceValue: string }): void => {
@@ -76,7 +66,15 @@ const handlePlayAgain = (): void => {
 }
 
 // 🛠️ El semáforo de misiones (herramienta del curso).
-const { misiones, reiniciar } = useSemaforoClase8(moves)
+// 🧩 MISIÓN 3 · Revisá lo que propuso la IA (tipo C: bug)
+// Le pedimos a una IA: "quiero que el marcador se ponga en rojo después de 20 movimientos".
+// Su respuesta está en IA-RESPUESTA.md, y su código ya está pegado acá y en el <template>.
+// La IA dice que funciona… pero tiene UN error. Leelo, predecí, probalo y corregilo.
+// ✅ Lo lograste si: después de 20 movimientos el marcador tiene un borde rojo.
+const muchosMovimientos = computed(() => moves > 20)
+
+// 🛠️ El semáforo de misiones (herramienta del curso).
+const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
 </script>
 
 <template>
@@ -87,7 +85,13 @@ const { misiones, reiniciar } = useSemaforoClase8(moves)
     </header>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <ScoreBoard :moves="moves" :matches-found="matchesFound" :total-pairs="totalPairs" :is-win="isWin" />
+      <ScoreBoard
+        :moves="moves"
+        :matches-found="matchesFound"
+        :total-pairs="totalPairs"
+        :is-win="isWin"
+        :class="{ 'ring-4 ring-red-400': muchosMovimientos }"
+      />
       <Timer :key="partida"
  :running="timerRunning" @tick="handleTick" />
     </div>
@@ -110,6 +114,8 @@ const { misiones, reiniciar } = useSemaforoClase8(moves)
     <CursoMisionSemaforo
       class="mt-8"
       :misiones="misiones"
+      @elegir="elegir"
+      @confirmar="confirmar"
       @reiniciar="reiniciar"
     />
   </div>
