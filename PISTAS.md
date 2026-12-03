@@ -31,4 +31,5 @@ Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es p
 
 ## 🆘 Me quedé muy atrás
 
-Abrí la solución y seguí desde ahí: rama `v2/clase-2-solucion`.
+Abrí la solución y seguí desde ahí:
+https://stackblitz.com/github/ariel-aguado/mini-memory-v2/tree/clase-2-solucion
