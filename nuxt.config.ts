@@ -20,11 +20,12 @@ export default defineNuxtConfig({
       // Descomentá el bloque (Ctrl+/) y completá el hueco ___ con el nombre de la fuente.
       // ❓ ¿Qué fuente dice fontFamily en tailwind.config.js?
       //
-      // link: [
-      //   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      //   { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=___:wght@400;600;700&display=swap' },
-      // ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' },
+      ],
       //
+
       // ✅ Lo lograste si: la Misión 3 se pone en verde (el servidor se reinicia solo: esperá unos segundos).
     },
   },

@@ -19,8 +19,8 @@ export default {
         // 2. Descomentá la línea de abajo y completá el hueco ___ con una paleta de paletas.js:
         //    violeta, rojo, naranja, ambar, verde, turquesa, celeste, azul, rosa.
         // ❓ ¿Cuál va con el tema de tus cartas?
-        brand: paletas.violeta, // ⛔ provisoria: borrá esta línea
-        // brand: paletas.___,
+        brand: paletas.verde,
+
         // ✅ Lo lograste si: todo el juego cambia de color (si no cambia, recargá la página).
       },
       fontFamily: {

@@ -50,7 +50,7 @@ onWin(() => {
 // 2. En handlePlayAgain, descomentá la línea de partida y completá el hueco ___ .
 // 3. En el <template>, completá el hueco ___ de la key del <Timer>.
 //
-// const partida = ref(0)
+const partida = ref(0)
 //
 // ✅ Lo lograste si: al reiniciar, el reloj vuelve a 00:00.
 
@@ -69,7 +69,7 @@ const handleTick = (value: number): void => {
 
 const handlePlayAgain = (): void => {
   modalOpen.value = false
-  // partida.value += ___
+  partida.value += 1
   restart()
   seconds.value = 0
   timerRunning.value = false
@@ -88,7 +88,8 @@ const { misiones, reiniciar } = useSemaforoClase8(moves)
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
       <ScoreBoard :moves="moves" :matches-found="matchesFound" :total-pairs="totalPairs" :is-win="isWin" />
-      <Timer :key="___" :running="timerRunning" @tick="handleTick" />
+      <Timer :key="partida"
+ :running="timerRunning" @tick="handleTick" />
     </div>
 
     <Board :card-list="cardList" @flip-card="handleFlipCard" />
