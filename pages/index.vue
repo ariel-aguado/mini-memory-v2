@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // 🎮 La página del juego: junta el cerebro (useMemoryGame) con el tablero,
 // el marcador, el reloj y la ventana de victoria.
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import cardsData from '~/assets/data/cards.json'
 import { launchConfetti } from '~/utils/confetti'
-import { useSemaforoClase9 } from '~/curso/semaforo-clase-9'
+import { useSemaforoClase1 } from '~/curso/semaforo-clase-1'
 
 const { cardList, moves, matchesFound, totalPairs, isWin, flipCard, restart, onWin } = useMemoryGame(cardsData.pares)
 
@@ -65,19 +65,26 @@ const handlePlayAgain = (): void => {
   timerRunning.value = false
 }
 
-// 🧩 MISIÓN 3 · Revisá lo que propuso la IA (tipo C: bug)
-// Le pedimos a una IA: "quiero que el marcador se ponga en rojo después de 20 movimientos".
-// Su respuesta está en IA-RESPUESTA.md, y su código ya está pegado acá y en el <template>.
-// La IA dice que funciona… pero tiene UN error. Leelo, predecí, probalo y corregilo.
-// ✅ Lo lograste si: después de 20 movimientos el marcador tiene un borde rojo.
-const muchosMovimientos = computed(() => moves.value > 20)
-
 // 🛠️ El semáforo de misiones (herramienta del curso).
-const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
+const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase1()
 </script>
 
 <template>
   <div class="min-h-screen flex flex-col items-center px-4 py-8 sm:py-12">
+    <!--
+      🧩 MISIÓN 2 · Tu nombre en el juego (tipo A: huecos)
+      Cambiá el texto "Mini Memory" del título (la línea h1 de abajo) por tu nombre.
+      Por ejemplo: 🧩 El Memory de Sofi. Guardá con Ctrl+S y mirá la vista previa.
+      ✅ Lo lograste si: el título del juego dice tu nombre.
+
+      🧩 MISIÓN 3 · Rompelo a propósito (tipo C: bug)
+      Primero elegí tu predicción en el semáforo. Después, en la línea del h1,
+      borrá el signo > que está justo antes de tu nombre y guardá.
+      Abajo a la derecha aparece un recuadro de error: tocá la flecha ↗ para verlo entero.
+      Leé el error: ¿en qué archivo y en qué línea dice que está?
+      Volvé a poner el > , guardá, y el juego vuelve a andar.
+      ✅ Lo lograste si: viste el error, lo arreglaste y el juego anda otra vez.
+    -->
     <header class="text-center mb-8">
       <h1 class="text-4xl sm:text-5xl font-bold text-brand-700 mb-2">🧩 Mini Memory</h1>
       <p class="text-brand-500">Encontrá todos los pares</p>
@@ -89,7 +96,6 @@ const { misiones, elegir, confirmar, reiniciar } = useSemaforoClase9(moves)
         :matches-found="matchesFound"
         :total-pairs="totalPairs"
         :is-win="isWin"
-        :class="{ 'ring-4 ring-red-400': muchosMovimientos }"
       />
       <Timer :key="partida" :running="timerRunning" @tick="handleTick" />
     </div>

@@ -1,10 +1,10 @@
 {
   "pares": [
-    { "id": "manzana", "valor": "🍎" },
-    { "id": "banana", "valor": "🍌" },
-    { "id": "uva", "valor": "🍇" },
-    { "id": "sandia", "valor": "🍉" },
-    { "id": "frutilla", "valor": "🍓" },
-    { "id": "anana", "valor": "🍍" }
+    { "id": "gato", "valor": "🐱" },
+    { "id": "perro", "valor": "🐶" },
+    { "id": "leon", "valor": "🦁" },
+    { "id": "panda", "valor": "🐼" },
+    { "id": "zorro", "valor": "🦊" },
+    { "id": "pajaro", "valor": "🐦" }
   ]
 }

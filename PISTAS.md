@@ -1,25 +1,38 @@
-# 💡 Pistas — Clase 9
+# 💡 Pistas — Clase 1
 
 Usalas **en orden**: primero la 1. Si con esa no alcanza, la 2. La 3 casi es la respuesta.
+Si después de la 3 seguís trabado, levantá la mano: pedir ayuda también es programar.
 
 ---
 
-## Misión 1 · Armar el sitio
+## Misión 1 · ¿Quién dibuja qué?
 
-1. Primero elegí tu predicción en el semáforo.
-2. Mientras programás, Nuxt arma la página cada vez que la pedís. Para publicar, la arma una sola vez y la guarda.
-3. `pnpm generate` crea `.output/public` con `index.html` y una carpeta `_nuxt` con el CSS y el JavaScript.
+1. Los nombres de los archivos están en inglés: `Board` es tablero, `Timer` es reloj y `Score` es puntaje.
+2. Abrí un archivo y mirá lo que hay entre `<template>` y `</template>`: es lo que se dibuja.
+3. Carta: `GameCard.vue` · Tablero: `Board.vue` · Marcador: `ScoreBoard.vue` · Reloj: `Timer.vue` · Ventana: `ResultsModal.vue`.
 
-## Misión 2 · Publicarlo
+## Misión 2 · Tu nombre en el juego
 
-- **La URL muestra "Page not found".** ¿Subiste la carpeta `.output/public` o el proyecto entero? Va solo `public`.
-- **El sitio desapareció al rato.** Se publicó sin cuenta: hay que reclamarlo o volver a subirlo con la cuenta.
-- **Netlify o Vercel dicen que falló el build.** Revisá el comando (`pnpm generate`) y la carpeta (`.output/public`).
+1. El título está en `pages/index.vue`, en la línea que empieza con `<h1`.
+2. Cambiá solo el texto que está entre `>` y `</h1>`. No toques nada más de la línea.
+3. Queda así: `…mb-2">🧩 El Memory de Sofi</h1>`. Guardá con Ctrl+S.
 
-## Misión 3 · Revisá a la IA
+**Cambié el texto y no pasa nada.** ¿Guardaste? En la pestaña del archivo, un punto ● quiere decir "sin guardar".
 
-1. `moves` viene de `useMemoryGame`. ¿Qué es: un número o un `ref`?
-2. Es un `ref`: una caja. En el script, ¿cómo se abre la caja? (Clase 4)
-3. `computed(() => moves.value > 20)`. En el template no hace falta: ahí Vue abre la caja solo.
+## Misión 3 · Rompelo a propósito
 
-**"La IA dice que está bien".** Leelo vos: ¿dónde va `.value`? El editor también te avisa: pasá el mouse por el subrayado rojo de `moves > 20`.
+1. El `>` que hay que borrar es el que cierra `<h1 class="…">`, justo antes de tu nombre.
+2. El error aparece en un recuadro chico, abajo a la derecha (la página puede seguir viéndose igual). Tocá la flecha ↗ para verlo entero: dice el archivo y la línea, por ejemplo `pages/index.vue:88`. Ese número te lleva al problema.
+3. Volvé a escribir el `>` en el mismo lugar y guardá. Si todavía se ve el error, recargá la vista previa.
+
+## Misión 4 · Tus 6 pares
+
+1. Elegí un tema que te guste: tiene que tener al menos 6 cosas distintas.
+2. Buscá los emojis en el teclado de emojis (en Windows: tecla Windows + punto).
+3. Ejemplo: `{ "id": "pelota", "valor": "⚽" }`.
+
+---
+
+## 🆘 La vista previa no carga
+
+Usá Chrome o Edge y esperá a que termine de instalar (1 o 2 minutos). Si no carga, trabajá con tu compañero.

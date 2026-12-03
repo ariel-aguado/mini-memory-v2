@@ -14,7 +14,7 @@ export default {
     extend: {
       colors: {
         // 📌 Clase 8 · La paleta de todo el juego. Las opciones están en paletas.js.
-        brand: paletas.verde,
+        brand: paletas.violeta,
 
       },
       fontFamily: {

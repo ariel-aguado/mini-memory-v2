@@ -1,53 +1,51 @@
-# 🧩 Mini Memory — Clase 9: Publicalo
+# 🧩 Mini Memory — Clase 1: Jugá y desarmá
 
-Tu juego está listo. Hoy lo **publicás** con una URL propia para que lo juegue cualquiera,
-y aprendés a **revisar código que propone una IA** antes de usarlo.
+Este es el juego **terminado**. Hoy lo jugás, descubrís de qué piezas está hecho
+y hacés tu primer cambio en el código. No hace falta instalar nada.
 
-> **Idea clave:** mi juego está en internet y lo entiendo línea por línea.
+> **Idea clave:** cambié una línea y la página cambió sola.
 
-Trabajá en **tu propio proyecto** (el fork que guardaste en la Clase 8). Esta rama es solo de respaldo.
+## Cómo se trabaja
+
+1. Cada **🧩 MISIÓN** es un comentario en el código o un cuadro en el 🚦 semáforo, debajo del juego.
+2. Cambiá el código y guardá con **Ctrl+S** (Cmd+S en Mac). La vista previa se actualiza sola.
+3. ¿Te trabaste? Abrí [`PISTAS.md`](./PISTAS.md) y usá las pistas **en orden**.
 
 ## Las misiones
 
 | # | Tipo | Dónde | Qué hacés |
 |---|---|---|---|
-| 1 | Predecí | Terminal | ¿Qué crea `pnpm generate`? Lo ejecutás y buscás `.output/public` |
-| 2 | Publicar | Netlify (o Vercel) | Subís tu juego y lo abrís en el celular |
-| 3 | Bug | `IA-RESPUESTA.md` y `pages/index.vue` | Una IA propuso código con un error: encontralo |
+| 1 | Predecí | Carpeta `components/` | Unís cada pieza del juego con el archivo que la dibuja |
+| 2 | Huecos | `pages/index.vue` | Ponés tu nombre en el título |
+| 3 | Bug a propósito | `pages/index.vue` | Rompés el título, leés el error y lo arreglás |
+| 4 | Huecos | Papel | Elegís el tema de tu juego y anotás 6 pares |
 
-## Misión 1 · Armar el sitio
+### Misión 1 · ¿Quién dibuja qué?
 
-1. En la terminal, frená el servidor con **Ctrl+C**.
-2. Escribí `pnpm generate` y apretá Enter.
-3. Buscá la carpeta `.output/public`: ahí está tu juego listo, con su `index.html`.
+En papel, uní cada pieza con el archivo que creés que la dibuja. Después abrí `components/` y comprobalo.
 
-## Misión 2 · Publicarlo
+| Pieza | Archivo |
+|---|---|
+| Una carta | |
+| El tablero | |
+| El marcador | |
+| El reloj | |
+| La ventana de "¡Ganaste!" | |
 
-Tu docente te dice cuál de los dos caminos usar.
+### Misión 4 · Tus 6 pares
 
-**Camino A: Netlify Drop (arrastrar la carpeta)**
+Elegí un tema (animales, frutas, deportes, planetas…) y anotá 6 pares así:
 
-1. Descargá la carpeta `.output/public` a tu computadora.
-2. Abrí https://app.netlify.com/drop y arrastrá la carpeta `public` adentro.
-3. Copiá tu URL y abrila en un celular.
-   ⚠️ Si lo subiste sin cuenta, el sitio dura una hora: hay que reclamarlo con la cuenta.
+```json
+{ "id": "___", "valor": "___" }
+```
 
-**Camino B: desde GitHub (Netlify o Vercel)**
+`id` es un nombre corto sin espacios y `valor` es el emoji. No repitas emojis.
+Guardá el papel: lo vas a usar en la Clase 8.
 
-1. En StackBlitz, conectá tu proyecto a GitHub.
-2. En Netlify o Vercel, importá ese repositorio con estos datos:
-   - Comando de build: `pnpm generate`
-   - Carpeta para publicar: `.output/public`
-3. Cuando termine, abrí tu URL en un celular.
+## Las notas 📌
 
-> El 🚦 semáforo no aparece en el juego publicado: solo se ve mientras programás.
+En el código vas a ver notas como `📌 Clase 6 · …`. Te dicen en qué clase vas a aprender
+cada parte. Por ahora, no hace falta entenderlas.
 
-## Misión 3 · Revisá a la IA
-
-Leé [`IA-RESPUESTA.md`](./IA-RESPUESTA.md). El código de la IA ya está pegado en `pages/index.vue`.
-Antes de probar, predecí si funciona.
-
-## Para después del curso
-
-El método para usar una IA: **pedir, leer, probar, ajustar**. Y si querés seguir aprendiendo:
-varias páginas (`pages/`), traer datos de internet (`useFetch`) y estado compartido (Pinia).
+Siguiente clase: armás la carta desde cero.
