@@ -42,11 +42,10 @@ export const useMemoryGame = (pares: CardSeed[]) => {
   // 2. Descomentá el bloque y completá los 2 huecos ___ .
   // ❓ buildDeck arma el mazo con los pares que recibe useMemoryGame. ¿Cómo se llaman?
   // ❓ Al empezar la partida, ¿cuántos movimientos hiciste?
-  const cardList = ref<CardItem[]>([]) // ⛔ provisoria: borrá esta línea
-  const moves = ref(-1) // ⛔ provisoria: borrá esta línea
   //
-  // const cardList = ref<CardItem[]>(buildDeck(___))
-  // const moves = ref(___)
+  const cardList = ref<CardItem[]>(buildDeck(pares))
+  const moves = ref(0)
+
   //
   // ✅ Lo lograste si: la página muestra 12 cartas y "Movimientos: 0".
 
@@ -62,13 +61,10 @@ export const useMemoryGame = (pares: CardSeed[]) => {
   // ❓ ¿Cuántas cartas forman un par?
   // ❓ ¿Qué dato de la carta dice que ya encontraste su pareja?
   // ❓ Ganaste cuando encontraste… ¿cuántos pares?
-  const totalPairs = computed(() => 0) // ⛔ provisoria: borrá esta línea
-  const matchesFound = computed(() => 0) // ⛔ provisoria: borrá esta línea
-  const isWin = computed(() => false) // ⛔ provisoria: borrá esta línea
   //
-  // const totalPairs = computed(() => cardList.value.length / ___)
-  // const matchesFound = computed(() => cardList.value.filter((card) => card.___).length / 2)
-  // const isWin = computed(() => matchesFound.value === ___ && totalPairs.value > 0)
+  const totalPairs = computed(() => cardList.value.length / 2)
+  const matchesFound = computed(() => cardList.value.filter((card) => card.matched).length / 2)
+  const isWin = computed(() => matchesFound.value === totalPairs.value && totalPairs.value > 0)
   //
   // ✅ Lo lograste si: la página muestra "Pares: 0 de 6".
 
@@ -76,15 +72,15 @@ export const useMemoryGame = (pares: CardSeed[]) => {
   // 1. Borrá la línea "provisoria".
   // 2. Descomentá el bloque. Tiene UN error a propósito: encontralo y arreglalo.
   // ❓ cardList es un ref: una caja. En el script, ¿cómo se abre la caja?
-  const flipCard = (_payload: { position: number; faceValue: string }): void => {} // ⛔ provisoria: borrá esta línea
   //
-  // const flipCard = (payload: { position: number; faceValue: string }): void => {
-  //   if (!canFlip.value) return
-  //   const card = cardList[payload.position]
-  //   if (!card || card.matched || card.visible) return
-  //   card.visible = true
-  //   selection.value.push(payload)
-  // }
+  const flipCard = (payload: { position: number; faceValue: string }): void => {
+    if (!canFlip.value) return
+    const card = cardList.value[payload.position]
+    if (!card || card.matched || card.visible) return
+    card.visible = true
+    selection.value.push(payload)
+  }
+
   //
   // ✅ Lo lograste si: al tocar un botón, esa carta queda boca arriba.
 
