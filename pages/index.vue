@@ -9,9 +9,8 @@ import { useSemaforoClase5 } from '~/curso/semaforo-clase-5'
 // 2. Descomentá la línea de abajo y completá los 2 huecos ___ .
 // ❓ ¿Qué le da el cerebro al tablero para dibujar? ¿Y qué función da vuelta una carta?
 //    Mirá el return de composables/useMemoryGame.ts.
-const { moves, restart } = useMemoryGame(cardsData.pares) // ⛔ provisoria: borrá esta línea
 //
-// const { ___, ___, moves, restart } = useMemoryGame(cardsData.pares)
+const { cardList, flipCard, moves, restart } = useMemoryGame(cardsData.pares)
 //
 // La parte 2 está abajo, en el <template>.
 
@@ -34,7 +33,8 @@ const { misiones, elegir, reiniciar } = useSemaforoClase5(moves)
       ❓ :card-list le BAJA datos al tablero. @flip-card ESCUCHA su aviso: ¿qué función lo atiende?
       ✅ Lo lograste si: aparece el tablero con 12 cartas y al tocar una se da vuelta.
     -->
-    <!-- <Board :card-list="___" @flip-card="___" /> -->
+    <Board :card-list="cardList" @flip-card="flipCard" />
+
 
     <button type="button" class="btn-primary mt-6" @click="restart">🔄 Reiniciar partida</button>
 

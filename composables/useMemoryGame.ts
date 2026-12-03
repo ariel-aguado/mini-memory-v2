@@ -66,34 +66,35 @@ export const useMemoryGame = (pares: CardSeed[]) => {
   // ❓ Para comparar las dos cartas, primero hay que sacarlas del turno: a y b.
   // ❓ Mientras se espera para taparlas, nadie puede tocar otra carta.
   //
-  // watch(
-  //   selection,
-  //   (current) => {
-  //     if (current.length !== 2) return
-  //
-  //     // 👉 comparar: si son iguales quedan encontradas; si no, se tapan al segundo
-  //     if (a.faceValue === b.faceValue) {
-  //       cardList.value[a.position].matched = true
-  //       cardList.value[b.position].matched = true
-  //       selection.value = []
-  //       canFlip.value = true
-  //     } else {
-  //       setTimeout(() => {
-  //         cardList.value[a.position].visible = false
-  //         cardList.value[b.position].visible = false
-  //         selection.value = []
-  //         canFlip.value = true
-  //       }, 1000)
-  //     }
-  //     // 👉 contar el movimiento
-  //     moves.value += 1
-  //     // 👉 sacar las dos cartas del turno
-  //     const [a, b] = current
-  //     // 👉 bloquear: nadie puede tocar otra carta
-  //     canFlip.value = false
-  //   },
-  //   { deep: true },
-  // )
+  watch(
+    selection,
+    (current) => {
+      if (current.length !== 2) return
+
+      // 👉 bloquear: nadie puede tocar otra carta
+      canFlip.value = false
+      // 👉 contar el movimiento
+      moves.value += 1
+      // 👉 sacar las dos cartas del turno
+      const [a, b] = current
+      // 👉 comparar: si son iguales quedan encontradas; si no, se tapan al segundo
+      if (a.faceValue === b.faceValue) {
+        cardList.value[a.position].matched = true
+        cardList.value[b.position].matched = true
+        selection.value = []
+        canFlip.value = true
+      } else {
+        setTimeout(() => {
+          cardList.value[a.position].visible = false
+          cardList.value[b.position].visible = false
+          selection.value = []
+          canFlip.value = true
+        }, 1000)
+      }
+    },
+
+    { deep: true },
+  )
   //
   // ✅ Lo lograste si: dos cartas iguales quedan con ✓ y dos distintas se tapan al segundo.
 
@@ -101,14 +102,14 @@ export const useMemoryGame = (pares: CardSeed[]) => {
   // 1. Borrá la línea "provisoria".
   // 2. Descomentá el bloque y completá los 4 huecos ___ : todo vuelve a como estaba al empezar.
   // ❓ Mirá arriba cómo se crean cardList, moves, selection y canFlip.
-  const restart = (): void => {} // ⛔ provisoria: borrá esta línea
   //
-  // const restart = (): void => {
-  //   cardList.value = buildDeck(___)
-  //   moves.value = ___
-  //   selection.value = ___
-  //   canFlip.value = ___
-  // }
+  const restart = (): void => {
+    cardList.value = buildDeck(pares)
+    moves.value = 0
+    selection.value = []
+    canFlip.value = true
+  }
+
   //
   // ✅ Lo lograste si: después de jugar, "Reiniciar partida" tapa todo, baraja y pone 0 movimientos.
 
